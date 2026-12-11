@@ -3,6 +3,8 @@ layout: default
 title: Projects
 ---
 
+<br>
+
 # Projects
 
 **Signal Analytics Toolkit** — *Personal project*  
