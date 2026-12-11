@@ -154,16 +154,36 @@ footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1.5rem;color
       <dt>Wet lab</dt><dd>Miniature microscopy, confocal microscopy, quantitative fluorescence image analysis, stereotactic surgery, immunohistochemistry</dd>
     </dl>
   </section>
- 
+
+  <style>
+    .timeline-list .entry {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      column-gap: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .timeline-list dt {
+      grid-column: 1;
+      font-weight: bold;
+    }
+    .timeline-list dd {
+      grid-column: 2;
+      margin: 0;
+    }
+    .timeline-list dd + dd {
+      margin-top: 0.25rem;
+    }
+  </style>
+
   <section id="certification">
     <h2>Certification</h2>
-    <dl class="education-list">
+    <dl class="timeline-list">
       <dt>2026</dt><dd>Data Science | Liora / Paris 1 Panthéon-Sorbonne University</dd>
   </section>
   
   <section id="awards">
     <h2>Awards</h2>
-    <dl class="educationlist">
+    <dl class="timeline-list">
       <dt>2019</dt><dd>Best Poster Award | European Conference on Visual Perception</dd><p> <a href="https://www.kyb.tuebingen.mpg.de/394725/Benay-Baskurt-wins-ECVP-2019-poster-award">Link</a></p>
       <dt>2018-2019</dt><dd>Max Planck Society Scholarship | University of Tübingen</dd>
       <dt>2018</dt><dd>Elsevier/Vision Research Travel Award | Vision Science Society, USA</dd>
