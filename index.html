@@ -28,6 +28,26 @@ title: About
   </dl>
 </section>
 
+<style>
+  .education-list .entry {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    column-gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .education-list dt {
+    grid-column: 1;
+  }
+  .education-list dd {
+    grid-column: 2;
+    margin: 0;
+  }
+  .education-list dd + dd {
+    margin-top: 0.35rem;
+    opacity: 0.75;
+    font-size: 0.95em;
+  }
+</style>
 <section id="education">
   <h2>Education</h2>
   <dl class="education-list">
