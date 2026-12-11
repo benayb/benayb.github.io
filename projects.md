@@ -3,6 +3,8 @@ layout: default
 title: Projects
 ---
 
+<br>
+
 <dl>
   <div style="display: grid; grid-template-columns: 220px 1fr; column-gap: 2rem; margin-bottom: 1.5rem;">
     <dt style="grid-column: 1; font-weight: bold;">Signal Analytics Toolkit</dt>
