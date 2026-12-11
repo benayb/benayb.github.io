@@ -3,7 +3,9 @@ layout: default
 title: Publications
 ---
 
-## Publications & conferences
+<br>
+
+# Publications & conferences
 
 ### Doctoral dissertation
 * **Başkurt, B.** (2025). Deep brain imaging of neuronal activity in sensory thalamus during innate and learned avoidance behavior. *Doctoral dissertation, Rheinische Friedrich-Wilhelms-Universität Bonn.*
