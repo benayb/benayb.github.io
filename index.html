@@ -1,221 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benay Başkurt, PhD – Data Scientist & Neuroscientist</title>
-<meta name="description" content="Data scientist with a PhD in neuroscience, building machine learning, computer vision and image processing pipelines for biological data.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#14121c; --panel:#1c1929; --line:#2e2a42;
-  --text:#ece8f2; --muted:#a29cb6; --accent:#b39cff;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:#fff}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-main{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem}
+---
+layout: default
+title: About
+---
+<header class="hero">
+  <h1>Benay Başkurt, PhD</h1>
+  <p class="role">Data scientist and neuroscientist</p>
 
-/* hero */
-.hero{padding:4.5rem 0 2.5rem}
-h1{font:500 clamp(2.6rem,7vw,4.4rem)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 .6rem}
-.role{font:400 1.25rem/1.4 var(--serif);color:var(--muted);margin:0 0 2rem}
-.traces{display:block;width:100%;height:auto;margin:0 0 2.5rem}
-.traces path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
-.traces .t1{stroke:var(--accent)}
-.traces .t2{stroke:#7f6fd1;opacity:.75}
-.traces .t3{stroke:#52488f;opacity:.7}
-.traces path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease-out forwards}
-.traces .t2{animation-delay:.25s}
-.traces .t3{animation-delay:.5s}
-@keyframes draw{to{stroke-dashoffset:0}}
-.intro{max-width:66ch;font-size:1.15rem}
+  <svg class="traces" viewBox="0 0 860 150" role="img" aria-label="Decorative fluorescence traces from neurons">
+    <path class="t1" d="M0 70 C40 70 60 68 90 68 S120 20 135 18 150 66 190 70 S260 72 300 70 330 30 345 26 365 64 400 70 S470 72 520 70 560 12 575 10 600 62 640 70 S740 70 780 68 810 40 825 36 845 62 860 66"/>
+    <path class="t2" d="M0 105 C50 105 90 104 130 104 S170 80 185 78 205 102 250 105 S340 106 380 104 420 60 435 58 455 100 500 105 S600 106 660 104 700 84 715 82 735 102 780 105 S840 105 860 104"/>
+    <path class="t3" d="M0 138 C60 138 120 137 170 137 S230 128 245 127 265 136 310 138 S420 139 470 137 520 120 535 118 555 136 600 138 S720 138 780 137 830 132 860 136"/>
+  </svg>
 
-/* sections */
-section{padding-top:3rem}
-h2{font:500 1.9rem/1.2 var(--serif);margin:0 0 1.5rem;letter-spacing:-.01em}
-.project{border-left:2px solid var(--line);padding:.1rem 0 .1rem 1.25rem;margin:0 0 1.75rem;max-width:68ch}
-.project h3{font:600 1.05rem/1.4 var(--sans);margin:0 0 .15rem}
-.project .meta{color:var(--muted);font-size:.95rem;margin:0 0 .4rem}
-.project p{margin:0}
-dl.skills{display:grid;grid-template-columns:11rem 1fr;gap:.9rem 1.5rem;margin:0}
-dl.skills dt{color:var(--muted)}
-dl.skills dd{margin:0}
-.contact a{margin-right:1.5rem}
-footer{border-top:1px solid var(--line);margin-top:4rem;padding-top:1.5rem;color:var(--muted);font-size:.9rem}
+  <p class="intro">I bring 7+ years of experience building machine learning, computer vision, and image processing pipelines on high-dimensional, multimodal biological datasets. My expertise is in robust, reproducible Python pipelines, machine learning and deep learning models, mentoring researchers from different backgrounds, and communicating complex findings to interdisciplinary audiences. Through my work across leading German research institutes, I combine deep technical and analytical expertise with enthusiasm for turning complex data into clear insights.</p>
+</header>
 
-@media (max-width:620px){
-  .hero{padding-top:3rem}
-  dl.skills{grid-template-columns:1fr;gap:.1rem}
-  dl.skills dd{margin-bottom:.9rem}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .traces path{animation:none;stroke-dashoffset:0}
-}
-</style>
-</head>
-<body>
-<main>
-
-  <header class="me">
-    <h1>Benay Başkurt, PhD</h1>
-    <p class="role">Data scientist and neuroscientist</p>
-
-    <!-- Stylised calcium-imaging traces -->
-    <svg class="traces" viewBox="0 0 860 150" role="img" aria-label="Decorative fluorescence traces from neurons">
-      <path class="t1" d="M0 70 C40 70 60 68 90 68 S120 20 135 18 150 66 190 70 S260 72 300 70 330 30 345 26 365 64 400 70 S470 72 520 70 560 12 575 10 600 62 640 70 S740 70 780 68 810 40 825 36 845 62 860 66"/>
-      <path class="t2" d="M0 105 C50 105 90 104 130 104 S170 80 185 78 205 102 250 105 S340 106 380 104 420 60 435 58 455 100 500 105 S600 106 660 104 700 84 715 82 735 102 780 105 S840 105 860 104"/>
-      <path class="t3" d="M0 138 C60 138 120 137 170 137 S230 128 245 127 265 136 310 138 S420 139 470 137 520 120 535 118 555 136 600 138 S720 138 780 137 830 132 860 136"/>
-    </svg>
-
-    <p class="intro">I bring 7+ years of experience building machine learning, computer vision, and image processing pipelines on high-dimensional, multimodal biological datasets. My expertise is in robust, reproducible Python pipelines, machine learning and deep learning models, mentoring researchers from different backgrounds, and communicating complex findings to interdisciplinary audiences. Through my work across leading German research institutes, I combine deep technical and analytical expertise with enthusiasm for turning complex data into clear insights.</p>
-  </header>
-    
-  <style>
-    .education-list .entry {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      column-gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .education-list dt {
-      grid-column: 1;
-    }
-    .education-list dd {
-      grid-column: 2;
-      margin: 0;
-    }
-    .education-list dd + dd {
-      margin-top: 0.35rem;
-      opacity: 0.75;
-      font-size: 0.95em;
-    }
-  </style>
-  
-  <section id="education">
-    <h2>Education</h2>
-    <dl class="education-list">
-      <div class="entry">
-        <dt>2020–2025</dt><dd>Ph.D. in Neuroscience | Rheinische Friedrich-Wilhelms-Universität Bonn</dd>
-        <dd>Dissertation: Deep brain imaging of neuronal activity in sensory thalamus during innate and learned avoidance behavior.</dd>
-      </div>
-  
-      <div class="entry">
-        <dt>2018–2020</dt><dd>M.Sc. in Neural and Behavioral Sciences | Eberhard Karls University of Tübingen</dd>
-        <dd>International Max Planck Research School for Cognitive and Systems Neuroscience</dd>
-      </div>
-  
-      <div class="entry">
-        <dt>2014–2018</dt><dd>B.A. in Psychology | Bilkent University, Ankara</dd>
-      </div>
-    </dl>
-  </section>
-  
-  <section id="projects">
-    <h2>Projects</h2>
-
-    <article class="project">
-      <h3>Signal Analytics Toolkit</h3>
-      <p class="meta">Personal project</p>
-      <p> Event-locked time-series pipeline featuring noise filtering, spectral and temporal feature extraction, and unsupervised clustering. <a href="https://github.com/benayb/signal-analytics-toolkit">Code on GitHub</a></p>
-    </article>
-
-    <article class="project">
-      <h3>Motion Analytics Toolkit</h3>
-      <p class="meta">Personal project</p>
-      <p> Kinematic time-series processing including velocity profiling, trajectory smoothing, and movement state segmentation. <a href="https://github.com/benayb/motion-analytics-toolkit">Code on GitHub</a></p>
-    </article>
-
-    <article class="project">
-      <h3>Deep Learning Model for Image Classification</h3>
-      <p class="meta">Data Science Certification, Liora / Paris 1 Panthéon-Sorbonne</p>
-      <p>Deep learning model to identify plant species and diseases. <a href="https://github.com/benayb/plant-recognition">Code on GitHub</a></p>
-    </article>
-    
-  </section>
-
-  <section id="skills">
-    <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Programming</dt><dd>Python, MATLAB, R</dd>
-      <dt>Machine learning</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn; CNNs, classification, transfer learning</dd>
-      <dt>Computer vision</dt><dd>OpenCV, scikit-image, ImageJ, CaImAn; segmentation, object detection</dd>
-      <dt>Scientific computing</dt><dd>NumPy, Pandas, SciPy, Statsmodels</dd>
-      <dt>Reproducibility</dt><dd>Git, Docker, MLflow, CI/CD, Linux</dd>
-      <dt>Visualization</dt><dd>Matplotlib, Seaborn, Plotly, Streamlit, LaTeX</dd>
-      <dt>Wet lab</dt><dd>Miniature microscopy, confocal microscopy, quantitative fluorescence image analysis, stereotactic surgery, immunohistochemistry</dd>
-    </dl>
-  </section>
-
-  <style>
-    .timeline-list .entry {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      column-gap: 1.5rem;
-      margin-bottom: 1.25rem;
-    }
-    .timeline-list dt {
-      grid-column: 1
-    }
-    .timeline-list dd {
-      grid-column: 2;
-      margin: 0;
-    }
-  </style>
-
-  <section id="certification">
-    <h2>Certification</h2>
-    <dl class="timeline-list">
-      <dt>2026</dt><dd>Data Science | Liora / Paris 1 Panthéon-Sorbonne University</dd>
-  </section>
-  
-  <section id="awards">
-    <h2>Awards</h2>
-    <dl class="timeline-list">
-      <dt>2019</dt><dd>Best Poster Award | European Conference on Visual Perception</dd> <a href="https://www.kyb.tuebingen.mpg.de/394725/Benay-Baskurt-wins-ECVP-2019-poster-award">Link</a>
-      <dt>2018-2019</dt><dd>Max Planck Society Scholarship | University of Tübingen</dd>
-      <dt>2018</dt><dd>Elsevier/Vision Research Travel Award | Vision Science Society, USA</dd>
-      <dt>2014–2018</dt><dd>Full Comprehensive Scholarship | Bilkent University, Turkey</dd>
-    </dl>
-  </section>
-  
-  <section id="publications">
-    <h2>Publications &amp; conferences</h2>
-
-    <h3 class="group">Doctoral dissertation</h3>
-    <p class="pub">Başkurt, B. (2025). Deep brain imaging of neuronal activity in sensory thalamus during innate and learned avoidance behavior. <em>Doctoral dissertation, Rheinische Friedrich-Wilhelms-Universität Bonn.</em></p>
-
-    <h3 class="group">Peer-reviewed journal articles</h3>
-    <p class="pub">Taylor, J. A., Amorim Freire, J., Başkurt, B., Gründemann, J. Cholinergic modulation of threat-induced activity ramps in auditory thalamus. [under review]</p>
-    <p class="pub">Najafian Jazi, M., Tymorek, A., Yen, T.Y., Kavarayil, F.J., Stingl, M., Chau, S.R., Başkurt, B., et al. (2023). Hippocampal firing fields anchored to a moving object predict homing direction during path-integration-based behavior. <em>Nature Communications, 14</em>(1), 7373.</p>
-
-    <h3 class="group">Conference talks</h3>
-    <p class="pub">Başkurt, B., &amp; Gründemann, J. (2022). Neuromodulation of neural circuits of learning and memory. <em>DZNE Mini Symposium on Information Flow</em>, Bonn, Germany.</p>
-    <p class="pub">Başkurt, B., &amp; Clarke, A. (2018). Electrophysiological footprints of grouping by synchrony. <em>Journal of Vision, 18</em>(10), 1058. Annual Meeting VSS, Florida, USA. [Elsevier Travel Award]</p>
-
-    <h3 class="group">Conference posters</h3>
-    <p class="pub">Freire J., Başkurt B., et al. (2022). Cholinergic modulation of auditory thalamus upon associative learning. <em>Gordon Research Conference on Thalamocortical Interactions</em>, Lucca, Italy.</p>
-    <p class="pub">Freire J., Başkurt B., et al. (2022). Cholinergic modulation of auditory thalamus upon associative learning. <em>Federation of European Neuroscience Societies Forum</em>, Paris, France.</p>
-    <p class="pub">Başkurt, B., Wallraven, C., &amp; Bülthoff, I. (2019). Eye movements during a face race categorization task. <em>42nd ECVP</em>, p. 116. [Best Poster Award]</p>
-    <p class="pub">Başkurt, B., &amp; Clarke, A. (2017). The effects of Gestalt grouping cues on synchrony perception. <em>European Conference on Visual Perception</em>, Berlin, Germany.</p>
-    <p class="pub">Başkurt, B., &amp; Clarke, A. (2017). Neural synchrony and asynchrony as mechanisms of cortical coding. <em>International Conference on Vision in the Real World</em>, Toronto, Canada.</p>
-  </section>
-  
-  <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p><a href="https://github.com/benayb">GitHub</a><a href="https://www.linkedin.com/in/benaybaskurt">LinkedIn</a></p>
-  </section>
-
-  <footer>© 2026 Benay Başkurt</footer>
-
-</main>
-</body>
-</html>
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Programming</dt><dd>Python, MATLAB, R</dd>
+    <dt>Machine learning</dt><dd>PyTorch, TensorFlow, Keras, scikit-learn; CNNs, classification, transfer learning</dd>
+    <dt>Computer vision</dt><dd>OpenCV, scikit-image, ImageJ, CaImAn; segmentation, object detection</dd>
+    <dt>Scientific computing</dt><dd>NumPy, Pandas, SciPy, Statsmodels</dd>
+    <dt>Reproducibility</dt><dd>Git, Docker, MLflow, CI/CD, Linux</dd>
+    <dt>Visualization</dt><dd>Matplotlib, Seaborn, Plotly, Streamlit, LaTeX</dd>
+    <dt>Wet lab</dt><dd>Miniature microscopy, confocal microscopy, quantitative fluorescence image analysis, stereotactic surgery, immunohistochemistry</dd>
+  </dl>
+</section>

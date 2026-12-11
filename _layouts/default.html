@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url != '/' %}{{ page.title }} – {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<main>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="{{ '/' | relative_url }}">Benay Başkurt</a>
+    <ul>
+      <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a></li>
+      <li><a href="{{ '/projects.html' | relative_url }}"{% if page.url contains 'projects' %} aria-current="page"{% endif %}>Projects</a></li>
+      <li><a href="{{ '/publications.html' | relative_url }}"{% if page.url contains 'publications' %} aria-current="page"{% endif %}>Publications</a></li>
+      <li><a href="{{ '/blog.html' | relative_url }}"{% if page.url contains 'blog' or page.layout == 'post' %} aria-current="page"{% endif %}>Blog</a></li>
+    </ul>
+  </nav>
+
+  {{ content }}
+
+  <footer>© 2026 Benay Başkurt · <a href="https://github.com/benayb">GitHub</a> · <a href="https://www.linkedin.com/in/benaybaskurt">LinkedIn</a></footer>
+</main>
+</body>
+</html>
