@@ -6,7 +6,7 @@ title: Projects
 ## Projects
 
 ### Signal Analytics Toolkit
-*Personal project*
+*Personal project*  
 Event-locked time-series pipeline featuring noise filtering, spectral and temporal feature extraction, and unsupervised clustering. — [Code on GitHub](https://github.com/benayb/signal-analytics-toolkit)
 
 
