@@ -43,8 +43,7 @@ title: Projects
       </a>
     </dd>
   </div>
-</dl>
-
+  
   <div style="display: grid; grid-template-columns: 220px 1fr; column-gap: 2rem; margin-bottom: 1.5rem;">
     <dt style="grid-column: 1; font-weight: bold;">Deep learning model for image classification</dt>
     <dd style="grid-column: 2; margin: 0;">
