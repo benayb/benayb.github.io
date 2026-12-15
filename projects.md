@@ -16,7 +16,7 @@ title: Projects
       </p>
       <a href="https://github.com/benayb/signal-analytics-toolkit">
         <img
-          src="https://opengraph.githubassets.com/1/benayb/signal-analytics-toolkit"
+          src="https://opengraph.githubassets.com/1/benayb/signal-analytics-toolkit/assets/social_preview.png"
           alt="Signal Analytics Toolkit"
           style="width: 100%; max-width: 640px; border-radius: 8px; border: 1px solid #30363d;"
         />
