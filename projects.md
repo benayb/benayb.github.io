@@ -11,13 +11,13 @@ title: Projects
     <dt style="grid-column: 1; font-weight: bold;">Signal Analytics Toolkit</dt>
     <dd style="grid-column: 2; margin: 0;">
       <p style="margin: 0 0 0.5rem 0;">
-        Event-locked multi-trace time-series pipeline featuring bandpass filtering, baseline-corrected z-score normalization, paired significance testing, and response profile clustering. —
+        Event-locked multi-trace time-series pipeline featuring noise filtering,z-score normalization, significance testing, and response profile clustering. —
         <a href="https://github.com/benayb/signal-analytics-toolkit">Code</a> |
         <a href="https://signal-analytics.streamlit.app">Streamlit App</a>
       </p>
       <a href="https://github.com/benayb/signal-analytics-toolkit">
         <img
-          src="https://raw.githubusercontent.com/benayb/signal-analytics-toolkit/main/assets/social_preview.png"
+          src="https://raw.githubusercontent.com/benayb/signal-analytics-toolkit/master/assets/social_preview.png"
           alt="Signal Analytics Toolkit"
           style="width: 100%; max-width: 420px; border-radius: 6px; border: 1px solid #30363d;"
         />
@@ -36,7 +36,7 @@ title: Projects
       </p>
       <a href="https://github.com/benayb/motion-analytics-toolkit">
         <img
-          src="https://raw.githubusercontent.com/benayb/motion-analytics-toolkit/main/assets/social_preview.png"
+          src="https://raw.githubusercontent.com/benayb/motion-analytics-toolkit/master/assets/social_preview.png"
           alt="Motion Analytics Toolkit"
           style="width: 100%; max-width: 420px; border-radius: 6px; border: 1px solid #30363d;"
         />
