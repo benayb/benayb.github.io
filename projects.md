@@ -36,7 +36,7 @@ title: Projects
       </p>
       <a href="https://github.com/benayb/motion-analytics-toolkit">
         <img
-          src="https://raw.githubusercontent.com/benayb/motion-analytics-toolkit/main/assets/social_preview.png"
+          src="https://raw.githubusercontent.com/benayb/motion-analytics-toolkit/master/assets/social_preview.png"
           alt="Motion Analytics Toolkit"
           style="width: 100%; max-width: 640px; border-radius: 8px; border: 1px solid #30363d; margin-top: 0.75rem;"
         />
