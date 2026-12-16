@@ -6,7 +6,7 @@ title: Contact
 <h1>Contact</h1>
 <p>Feel free to reach out regarding data science roles, neuroscience collaborations, or open-source projects.</p>
 
-<form action="https://formsubmit.co/benay.baskurt@posteo.de" method="POST" style="display: grid; gap: 1rem; max-width: 520px;">
+<form action="https://formsubmit.co/fabb90eddcde61847fcefb83c00485f5" method="POST" style="display: grid; gap: 1rem; max-width: 520px;">
   <input type="hidden" name="_subject" value="New message from benayb.github.io">
   <input type="text" name="_honey" style="display:none">
 
