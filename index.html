@@ -6,17 +6,67 @@ title: About
   <h1>Benay Başkurt, PhD</h1>
   <p class="role">Data scientist and neuroscientist</p>
 
-  <svg class="traces" viewBox="0 0 860 150" role="img" aria-label="Decorative fluorescence traces from neurons">
-    <path class="t1" d="M0 70 C40 70 60 68 90 68 S120 20 135 18 150 66 190 70 S260 72 300 70 330 30 345 26 365 64 400 70 S470 72 520 70 560 12 575 10 600 62 640 70 S740 70 780 68 810 40 825 36 845 62 860 66"/>
-    <path class="t2" d="M0 105 C50 105 90 104 130 104 S170 80 185 78 205 102 250 105 S340 106 380 104 420 60 435 58 455 100 500 105 S600 106 660 104 700 84 715 82 735 102 780 105 S840 105 860 104"/>
-    <path class="t3" d="M0 138 C60 138 120 137 170 137 S230 128 245 127 265 136 310 138 S420 139 470 137 520 120 535 118 555 136 600 138 S720 138 780 137 830 132 860 136"/>
-  </svg>
+  <svg id="calcium-traces" class="traces" viewBox="0 0 860 150" role="img" aria-label="Simulated neuronal calcium fluorescence traces"></svg>
+  
+  <script>
+    (function () {
+      const svg = document.getElementById("calcium-traces");
+      if (!svg) return;
+  
+      // Seeded PRNG so the traces stay consistent across reloads
+      let seed = 42;
+      function rand() {
+        seed = (seed * 1664525 + 1013904223) % 4294967296;
+        return seed / 4294967296;
+      }
+  
+      // Configure 3 neurons with distinct firing patterns & baselines
+      const neurons = [
+        { className: "t1", baseline: 52, amp: 38, spikes: [110, 295, 325, 540, 760], tauDecay: 38 },
+        { className: "t2", baseline: 96, amp: 34, spikes: [65, 210, 440, 475, 670],  tauDecay: 44 },
+        { className: "t3", baseline: 138, amp: 28, spikes: [165, 390, 610, 805],     tauDecay: 34 }
+      ];
+  
+      const width = 860;
+      const step = 2; // 2px resolution gives crisp high-frequency baseline noise
+  
+      neurons.forEach((n) => {
+        let points = [];
+  
+        for (let x = 0; x <= width; x += step) {
+          // High-frequency photon/shot noise along baseline
+          let signal = (rand() - 0.5) * 3.2;
+  
+          // Sum calcium transients: sharp rise + exponential decay
+          for (const t0 of n.spikes) {
+            const dt = x - t0;
+            if (dt >= 0) {
+              const rise = 1 - Math.exp(-dt / 3.5);
+              const decay = Math.exp(-dt / n.tauDecay);
+              // Normalized peak ~0.77, scaled by neuron amplitude
+              signal += n.amp * 1.3 * rise * decay;
+            }
+          }
+  
+          const y = (n.baseline - signal).toFixed(1);
+          points.push(`${x},${y}`);
+        }
+  
+        const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        polyline.setAttribute("class", n.className);
+        polyline.setAttribute("fill", "none");
+        polyline.setAttribute("stroke-linejoin", "round");
+        polyline.setAttribute("points", points.join(" "));
+        svg.appendChild(polyline);
+      });
+    })();
+  </script>
 
   <p class="intro">
-  <p>I am a neuroscientist and data scientist with over seven years of experience building machine learning, computer vision, and signal processing pipelines for complex biological data. Most recently, I completed my Ph.D. at the German Center for Neurodegenerative Diseases (DZNE) in Bonn, where I built reproducible Python pipelines to process and analyze deep-brain calcium imaging and pose-tracking data in mice.</p>
-  <p>Before my Ph.D., I worked across several research institutes — from analyzing spatial navigation and path integration data in mice at the German Cancer Research Center (DKFZ) and macaque monkey electrophysiology in Tübingen, to analyzing eye-tracking data at the Max Planck Institute for Biological Cybernetics and human EEG data at EPFL in Switzerland.</p>
-  <p>Along the way, I’ve developed open-source toolkits for event-locked signal analytics and motion tracking, mentored fellow researchers, and most recently expanded my deep learning and deployment toolkit through a Data Science certification with Paris 1 Panthéon-Sorbonne University. </p>
-  <p>Outside the lab, you’ll usually find me hiking, crocheting, playing the piano, or dancing and teaching Lindy Hop. Feel free to explore my projects and publications, check out my code on 💻 GitHub, or send me an ✉️ email.   </p>
+  <p>I am a neuroscientist and data scientist with over seven years of experience building machine learning, computer vision, and signal processing pipelines for complex neurobiological data. In November 2025, I completed my Ph.D. at the German Center for Neurodegenerative Diseases (DZNE) in Bonn, where I investigated how the sensory thalamus neurons encode innate and learned avoidance behavior. I built reproducible Python pipelines to process and analyze deep-brain calcium imaging and behavioral data in mice.</p>
+  <p>Before my Ph.D., I worked across several international research institutes — from analyzing spatial navigation data in mice at the German Cancer Research Center (DKFZ, Heidelberg) and macaque monkey electrophysiology during decision-making experiments in Center for Integrative Neuroscience (CIN, Tübingen), to analyzing eye-tracking data at the Max Planck Institute for Biological Cybernetics in Tübingen and human psychophysics & EEG data at EPFL in Switzerland.</p>
+  <p>Along the way, I’ve developed open-source toolkits for event-locked multi-trace signal analytics and 2-D spatial motion analytics. I also recently expanded my deep learning models and deployment skills through Data Science Certification with Paris 1 Panthéon-Sorbonne University. </p>
+  <p>When I am not coding, you’ll usually find me hiking, playing the piano, or dancing and teaching Lindy Hop. Feel free to explore my <a href="{{ '/projects.html' | relative_url }}">projects</a> and <a href="{{ '/publications.html' | relative_url }}">publications</a>, check out my code on <a href="https://github.com/benayb">💻 GitHub</a>,, or drop me a drop me a <a href="{% link contact.md %}">✉️ message</a>.   </p>
 </header>
 
 <style>
