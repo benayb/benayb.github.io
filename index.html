@@ -6,61 +6,176 @@ title: About
   <h1>Benay Başkurt, PhD</h1>
   <p class="role">Data scientist and neuroscientist</p>
 
-  <svg id="calcium-traces" class="traces" viewBox="0 0 860 150" role="img" aria-label="Simulated neuronal calcium fluorescence traces"></svg>
+  <svg id="
+  <style>
+  .neural-banner {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem 0 2rem;
+    overflow: visible;
+  }
+
+  /* Nodes pop in smoothly */
+  .neural-node {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nodeAppear 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Edges draw themselves from node to node */
+  .neural-edge {
+    stroke-linecap: round;
+    animation: edgeDraw 0.65s ease-out forwards;
+  }
+
+  @keyframes nodeAppear {
+    0% {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    100% {
+      opacity: var(--target-opacity, 0.8);
+      transform: scale(1);
+    }
+  }
+
+  @keyframes edgeDraw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  </style>
+
+  <svg id="neural-network" class="neural-banner" viewBox="0 0 860 190" role="img" aria-label="Animated 3D neural network visualization"></svg>
   
   <script>
     (function () {
-      const svg = document.getElementById("calcium-traces");
+      const svg = document.getElementById("neural-network");
       if (!svg) return;
   
-      // Seeded PRNG so the traces stay consistent across reloads
+      // Seeded PRNG
       let seed = 42;
       function rand() {
         seed = (seed * 1664525 + 1013904223) % 4294967296;
         return seed / 4294967296;
       }
   
-      // Configure 3 neurons with distinct firing patterns & baselines
-      const neurons = [
-        { className: "t1", baseline: 52, amp: 38, spikes: [110, 295, 325, 540, 760], tauDecay: 38 },
-        { className: "t2", baseline: 96, amp: 34, spikes: [65, 210, 440, 475, 670],  tauDecay: 44 },
-        { className: "t3", baseline: 138, amp: 28, spikes: [165, 390, 610, 805],     tauDecay: 34 }
-      ];
+      // Box-Muller transform for normal distribution N(mean, std)
+      function randNormal(mean = 0, std = 1) {
+        const u1 = Math.max(rand(), 1e-7);
+        const u2 = rand();
+        const z0 = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+        return z0 * std + mean;
+      }
   
+      const numNodes = 53;
+      const tilt = (20 * Math.PI) / 180;
+      const nodes = [];
+  
+      // 1. Generate 3D coordinates & project to 2D
+      for (let i = 0; i < numNodes; i++) {
+        const x3d = -6 + (12 * i) / (numNodes - 1);
+        const y3d = randNormal(0, 1.15);
+        const z3d = Math.sin(x3d) * 0.8 + randNormal(0, 0.3);
+  
+        const x2d = x3d;
+        const y2d = y3d * Math.cos(tilt) + z3d * Math.sin(tilt);
+        const zDepth = -y3d * Math.sin(tilt) + z3d * Math.cos(tilt);
+  
+        nodes.push({ id: i, x3d, y3d, z3d, x2d, y2d, zDepth });
+      }
+  
+      // Normalize depth for size and opacity scaling
+      const depths = nodes.map((n) => n.zDepth);
+      const minD = Math.min(...depths);
+      const maxD = Math.max(...depths);
+  
+      // Map [-6.3, 6.3] x [-2.3, 2.3] onto SVG viewBox (860 x 190)
       const width = 860;
-      const step = 2; // 2px resolution gives crisp high-frequency baseline noise
+      const height = 190;
+      const toSvgX = (x) => ((x + 6.3) / 12.6) * width;
+      const toSvgY = (y) => height - ((y + 2.3) / 4.6) * height;
   
-      neurons.forEach((n) => {
-        let points = [];
-  
-        for (let x = 0; x <= width; x += step) {
-          // High-frequency photon/shot noise along baseline
-          let signal = (rand() - 0.5) * 3.2;
-  
-          // Sum calcium transients: sharp rise + exponential decay
-          for (const t0 of n.spikes) {
-            const dt = x - t0;
-            if (dt >= 0) {
-              const rise = 1 - Math.exp(-dt / 3.5);
-              const decay = Math.exp(-dt / n.tauDecay);
-              // Normalized peak ~0.77, scaled by neuron amplitude
-              signal += n.amp * 1.3 * rise * decay;
-            }
-          }
-  
-          const y = (n.baseline - signal).toFixed(1);
-          points.push(`${x},${y}`);
-        }
-  
-        const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-        polyline.setAttribute("class", n.className);
-        polyline.setAttribute("fill", "none");
-        polyline.setAttribute("stroke-linejoin", "round");
-        polyline.setAttribute("points", points.join(" "));
-        svg.appendChild(polyline);
+      nodes.forEach((n) => {
+        n.normDepth = (n.zDepth - minD) / (maxD - minD);
+        n.cx = toSvgX(n.x2d);
+        n.cy = toSvgY(n.y2d);
+        n.r = 2.0 + n.normDepth * 3.4; // Foreground nodes larger
+        n.alpha = 0.25 + n.normDepth * 0.7; // Foreground nodes brighter
+        n.delay = (i => (i / numNodes) * 1.4)(n.id); // Left-to-right wave over 1.4s
       });
+  
+      // 2. Build sparse 3D distance-based edges
+      const edges = [];
+      for (let i = 0; i < numNodes; i++) {
+        for (let j = i + 1; j < numNodes; j++) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const dist = Math.hypot(a.x3d - b.x3d, a.y3d - b.y3d, a.z3d - b.z3d);
+          if (dist < 2.2 && rand() > 0.4) {
+            const avgDepth = (a.normDepth + b.normDepth) / 2;
+            edges.push({ a, b, avgDepth });
+          }
+        }
+      }
+  
+      // Sort by depth so foreground elements render on top of background ones
+      edges.sort((e1, e2) => e1.avgDepth - e2.avgDepth);
+      const sortedNodes = [...nodes].sort((a, b) => a.normDepth - b.normDepth);
+  
+      // Purple palette (works cleanly on both dark and light backgrounds)
+      // Edges: muted violet/indigo | Nodes: soft lavender to rich amethyst
+      const edgeColor = "#8b5cf6"; // Violet-500
+      const nodeColors = ["#7c3aed", "#9333ea", "#a855f7", "#c084fc"]; // Deep violet to soft lavender
+  
+      // 3. Render Edges first (underneath nodes)
+      const edgeGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      edges.forEach(({ a, b, avgDepth }) => {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        const length = Math.hypot(b.cx - a.cx, b.cy - a.cy);
+        const alpha = (0.08 + avgDepth * 0.38).toFixed(2);
+        const startDelay = (Math.max(a.delay, b.delay) + 0.05).toFixed(2);
+  
+        line.setAttribute("class", "neural-edge");
+        line.setAttribute("x1", a.cx.toFixed(1));
+        line.setAttribute("y1", a.cy.toFixed(1));
+        line.setAttribute("x2", b.cx.toFixed(1));
+        line.setAttribute("y2", b.cy.toFixed(1));
+        line.setAttribute("stroke", edgeColor);
+        line.setAttribute("stroke-opacity", alpha);
+        line.setAttribute("stroke-width", (0.7 + avgDepth * 0.7).toFixed(2));
+        line.style.strokeDasharray = length;
+        line.style.strokeDashoffset = length;
+        line.style.animationDelay = `${startDelay}s`;
+  
+        edgeGroup.appendChild(line);
+      });
+      svg.appendChild(edgeGroup);
+  
+      // 4. Render Nodes on top
+      const nodeGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      sortedNodes.forEach((n) => {
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        const colorIdx = Math.min(
+          nodeColors.length - 1,
+          Math.floor(n.normDepth * nodeColors.length)
+        );
+  
+        circle.setAttribute("class", "neural-node");
+        circle.setAttribute("cx", n.cx.toFixed(1));
+        circle.setAttribute("cy", n.cy.toFixed(1));
+        circle.setAttribute("r", n.r.toFixed(2));
+        circle.setAttribute("fill", nodeColors[colorIdx]);
+        circle.style.setProperty("--target-opacity", n.alpha.toFixed(2));
+        circle.style.animationDelay = `${n.delay.toFixed(2)}s`;
+  
+        nodeGroup.appendChild(circle);
+      });
+      svg.appendChild(nodeGroup);
     })();
-  </script>
+  </script>  
 
   <p class="intro">
   <p>I am a neuroscientist and data scientist with over seven years of experience building machine learning, computer vision, and signal processing pipelines for complex neurobiological data. In November 2025, I completed my Ph.D. at the German Center for Neurodegenerative Diseases (DZNE) in Bonn, where I investigated how the sensory thalamus neurons encode innate and learned avoidance behavior. I built reproducible Python pipelines to process and analyze deep-brain calcium imaging and behavioral data in mice.</p>
