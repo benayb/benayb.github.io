@@ -7,10 +7,10 @@ title: Contact
 <p>Feel free to reach out regarding data science roles, neuroscience collaborations, or open-source projects.</p>
 
 <form action="https://api.web3forms.com/submit" method="POST" style="display: grid; gap: 1rem; max-width: 520px;">
-  <!-- Public access key only — your email stays private -->
-  <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+  <!-- Public access key only -->
+  <input type="hidden" name="access_key" value="benay.baskurt@posteo.de">
   
-  <!-- Optional: custom email subject line when it arrives in your inbox -->
+  <!-- Optional: custom email subject line -->
   <input type="hidden" name="subject" value="New message from benayb.github.io">
 
   <!-- Honeypot spam protection (invisible to humans, traps bots) -->
