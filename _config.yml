@@ -2,3 +2,8 @@ title: Benay Başkurt, PhD
 description: Data scientist and neuroscientist
 url: "https://benayb.github.io"
 baseurl: ""
+header_pages:
+  - index.html
+  - projects.md
+  - publications.md
+  - contact.md
