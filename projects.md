@@ -48,6 +48,13 @@ title: Projects
     <dt style="grid-column: 1; font-weight: bold;">Plant Disease Recognition</dt>
     <dd style="grid-column: 2; margin: 0;">
       Built an end-to-end plant agricultural leaf disease classifier with Tensorflow, benchmarking Classical ML baselines against custom CNN and transfer learning models, interpreting predictions with Grad-CAM, and deploying the results in an interactive Streamlit dashboard. — <a href="https://github.com/benayb">Code</a>
+       <a href="https://github.com/benayb/plant-recognition">
+        <img
+          src="https://raw.githubusercontent.com/benayb/plant-recognition/main/assets/social_preview.png"
+          alt="Plant Disease Recognition"
+          style="width: 100%; max-width: 420px; border-radius: 6px; border: 1px solid #30363d;"
+        />
+      </a>
     </dd>
   </div>
 </dl>
