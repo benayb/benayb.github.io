@@ -45,7 +45,7 @@ title: Projects
   </div>
   
   <div style="display: grid; grid-template-columns: 220px 1fr; column-gap: 2rem; margin-bottom: 1.5rem;">
-    <dt style="grid-column: 1; font-weight: bold;">Deep learning model for plant disease classification</dt>
+    <dt style="grid-column: 1; font-weight: bold;">Plant Disease Recognition</dt>
     <dd style="grid-column: 2; margin: 0;">
       Built an end-to-end plant agricultural leaf disease classifier with Tensorflow, benchmarking Classical ML baselines against custom CNN and transfer learning models, interpreting predictions with Grad-CAM, and deploying the results in an interactive Streamlit dashboard. — <a href="https://github.com/benayb">Code</a>
     </dd>
